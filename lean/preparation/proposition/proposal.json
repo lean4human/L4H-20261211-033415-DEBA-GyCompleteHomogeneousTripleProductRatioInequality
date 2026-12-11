@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(x_k)_{k\\ge 1}$ be a sequence of positive real numbers satisfying",
+      "id": "positive-sequence",
+      "lean_fragment": "  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k)_{k\\ge 1}$ be a sequence of positive real numbers satisfying\n\n$$\nx_k^2\\ge x_{k-1}x_{k+1}\\qquad\\text{for every integer }k\\ge 2.\n$$",
+      "id": "adjacent-log-concavity",
+      "lean_fragment": "    (∀ k : ℕ, 2 ≤ k → x (k - 1) * x (k + 1) ≤ x k ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $m,d\\ge 1$, write $X_m=(x_1,\\dots,x_m)$ and define the complete homogeneous symmetric polynomial of degree $d$ on this prefix by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n\nSet $h_0(X_m)=1$. Prove that for every triple of integers $1\\le j\\le p\\le n$,",
+      "id": "complete-homogeneous-prefix",
+      "lean_fragment": "      let h (m d : ℕ) : ℝ :=\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n          (MvPolynomial.hsymm (Fin m) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $h_0(X_m)=1$. Prove that for every triple of integers $1\\le j\\le p\\le n$,",
+      "id": "ordered-positive-triples",
+      "lean_fragment": "    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\le\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "id": "ratio-inequality",
+      "lean_fragment": "      (h (p + 1) (n - p) * h (j + 1) (p - j)) /\n          (h p (n - p) * h j (p - j)) ≤\n        h (j + 1) (n - j) / h j (n - j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dff4456c05a03af689c6c672d21b2642ef6d2173",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the ratio inequality for all ordered triples of positive integer indices. It retains equal indices, the degree-zero convention, and the correspondence between each polynomial variable and its term in the original sequence.",
+      "credit": "René Gy posed this inequality in the second display of Conjecture 3.1 in On Certain Products of Three Stirling Numbers, published in INTEGERS in 2026. Theorem 3.1 and the calculations on page twelve cover special cases.",
+      "motivation": "Gy asks whether a triple-product inequality suggested by the Stirling numbers of the second kind extends to complete homogeneous symmetric polynomials evaluated on prefixes of every positive log-concave real sequence.",
+      "statement": "Let $(x_k)_{k\\ge 1}$ be a sequence of positive real numbers satisfying\n\n$$\nx_k^2\\ge x_{k-1}x_{k+1}\\qquad\\text{for every integer }k\\ge 2.\n$$\n\nFor integers $m,d\\ge 1$, write $X_m=(x_1,\\dots,x_m)$ and define the complete homogeneous symmetric polynomial of degree $d$ on this prefix by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n\nSet $h_0(X_m)=1$. Prove that for every triple of integers $1\\le j\\le p\\le n$,\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\le\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "title": "Gy’s complete homogeneous triple-product ratio conjecture"
+    },
+    "zh": {
+      "contribution": "形式化陈述覆盖所有按原文排序的正整数三元组，保留指标相等的边界和零次多项式取一的约定，并将每个多项式变量对应到原序列中的项。",
+      "credit": "René Gy 在二〇二六年发表于 INTEGERS 的 On Certain Products of Three Stirling Numbers 一文中提出该猜想。题源是猜想 3.1 的第二个陈列式。定理 3.1 和第十二页的计算覆盖特例。",
+      "motivation": "René Gy 从第二类斯特林数的三重乘积不等式出发，研究这一关系能否推广到在任意正实数对数凹序列的前缀上取值的完全齐次对称多项式。",
+      "statement": "设 $(x_k)_{k\\ge 1}$ 是正实数序列，并且对每个整数 $k\\ge 2$ 都有\n\n$$\nx_k^2\\ge x_{k-1}x_{k+1}.\n$$\n\n对整数 $m,d\\ge 1$，记 $X_m=(x_1,\\dots,x_m)$，并将这段前缀上的 $d$ 次完全齐次对称多项式定义为\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n\n约定 $h_0(X_m)=1$。证明对任意满足 $1\\le j\\le p\\le n$ 的整数三元组，都有\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\le\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "title": "Gy 的完全齐次对称多项式三重乘积比值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033415-DEBA-GyCompleteHomogeneousTripleProductRatioInequality",
+  "review_scope": {
+    "boundary_cases": "When n equals p or p equals j, a degree-zero factor is one and the two sides coincide. The shortest denominator prefix has length at least one, so its polynomial value is strictly positive.",
+    "correspondence": {
+      "conclusion": "The product of the ratios of degrees n minus p and p minus j, with the respective prefixes extended by one, is less than or equal to the corresponding ratio of degree n minus j for the prefix of length j.",
+      "correspondence": "The positive integer range is carried by natural-number quantifiers and lower bounds. The ordering makes all degree differences ordinary nonnegative differences. Each numerator and denominator in the Lean inequality has the degree and prefix length in the frozen display.",
+      "definitions": "The complete homogeneous polynomial sums monomials indexed by weakly increasing tuples of the specified degree and takes value one in degree zero. Evaluation on the finite index type shifts indices up by one to use the specified prefix.",
+      "hypotheses": "Every term at a positive index is strictly positive, and every index from two onward satisfies the adjacent log-concavity inequality. The three integer parameters range over all ordered positive triples, with equality permitted.",
+      "reviewer": "site-review-AgGeeVIGzZU4EVyzK1tgi7Qrt3YCV0y88sVl2vM2XBs",
+      "scope": "The proposal covers the complete homogeneous clause for positive log-concave sequences. Gy separately states the elementary symmetric clause and the reverse inequalities for log-convex sequences.",
+      "source_statement": "René Gy states this inequality in the second display of Conjecture 3.1 on printed page six, under its opening hypotheses for positive log-concave real sequences."
+    },
+    "dependencies": "The target imports Mathlib for reals, finite index types, and the complete homogeneous symmetric polynomial and evaluation. The cited special cases supply mathematical context for the original conjecture.",
+    "domains": "The inputs are real-valued sequences on the positive integers. Natural-number indices with the explicit lower bounds represent every allowed source index, and the value at zero is unused.",
+    "nonvacuity": "The sequence identically equal to one satisfies positivity and adjacent log-concavity. Ordered positive triples include n equal to three, p equal to two, and j equal to one.",
+    "preparer": "site-publication-dff4456c05a03af689c6c672d21b2642ef6d2173",
+    "reviewer": "site-review-AgGeeVIGzZU4EVyzK1tgi7Qrt3YCV0y88sVl2vM2XBs",
+    "source_sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e",
+    "target_digest": "b4c5dbc2cb8d303ab447763ac6bf7a4aef4df78d688061300375ea77e7c1651e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 3, page 6, the second displayed inequality of Conjecture 3.1, for positive log-concave real sequences.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the inequality in Conjecture 3.1 and proved special cases in Theorem 3.1 and the calculations on page 12.",
+    "revision": "dff4456c05a03af689c6c672d21b2642ef6d2173",
+    "sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e"
+  },
+  "source_digest": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e",
+  "sources": {
+    "README.md": {
+      "sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →\n    (∀ k : ℕ, 2 ≤ k → x (k - 1) * x (k + 1) ≤ x k ^ 2) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let h (m d : ℕ) : ℝ :=\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n          (MvPolynomial.hsymm (Fin m) ℝ d)\n      (h (p + 1) (n - p) * h (j + 1) (p - j)) /\n          (h p (n - p) * h j (p - j)) ≤\n        h (j + 1) (n - j) / h j (n - j)\n",
+    "state": "preparing",
+    "target_digest": "b4c5dbc2cb8d303ab447763ac6bf7a4aef4df78d688061300375ea77e7c1651e"
+  },
+  "target_id": "proposition"
+}
