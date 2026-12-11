@@ -24,6 +24,30 @@
           "value": "这一猜想把第二类斯特林数的不等式推广到在任意正实数对数凹序列的前缀上取值的完全齐次对称多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "When n equals p or p equals j, a degree-zero factor is one and the two sides coincide. The shortest denominator prefix has length at least one, so its polynomial value is strictly positive.",
+        "correspondence": {
+          "conclusion": "The product of the ratios of degrees n minus p and p minus j, with the respective prefixes extended by one, is less than or equal to the corresponding ratio of degree n minus j for the prefix of length j.",
+          "correspondence": "The positive integer range is carried by natural-number quantifiers and lower bounds. The ordering makes all degree differences ordinary nonnegative differences. Each numerator and denominator in the Lean inequality has the degree and prefix length in the frozen display.",
+          "definitions": "The complete homogeneous polynomial sums monomials indexed by weakly increasing tuples of the specified degree and takes value one in degree zero. Evaluation on the finite index type shifts indices up by one to use the specified prefix.",
+          "hypotheses": "Every term at a positive index is strictly positive, and every index from two onward satisfies the adjacent log-concavity inequality. The three integer parameters range over all ordered positive triples, with equality permitted.",
+          "reviewer": "site-review-AgGeeVIGzZU4EVyzK1tgi7Qrt3YCV0y88sVl2vM2XBs",
+          "scope": "The proposal covers the complete homogeneous clause for positive log-concave sequences. Gy separately states the elementary symmetric clause and the reverse inequalities for log-convex sequences.",
+          "source_statement": "René Gy states this inequality in the second display of Conjecture 3.1 on printed page six, under its opening hypotheses for positive log-concave real sequences."
+        },
+        "dependencies": "The target imports Mathlib for reals, finite index types, and the complete homogeneous symmetric polynomial and evaluation. The cited special cases supply mathematical context for the original conjecture.",
+        "domains": "The inputs are real-valued sequences on the positive integers. Natural-number indices with the explicit lower bounds represent every allowed source index, and the value at zero is unused.",
+        "evidence": {
+          "audit_sha256": "8250fd6f510722a783e0a54bbba726a7287a81b5d8ab107fd5dd52da43eb81c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5dcb12715eb1bfcef8014cf62df94b2bf45635368d48983bd87bcca16dc5dd8"
+        },
+        "nonvacuity": "The sequence identically equal to one satisfies positivity and adjacent log-concavity. Ordered positive triples include n equal to three, p equal to two, and j equal to one.",
+        "preparer": "site-publication-dff4456c05a03af689c6c672d21b2642ef6d2173",
+        "reviewer": "site-review-AgGeeVIGzZU4EVyzK1tgi7Qrt3YCV0y88sVl2vM2XBs",
+        "source_sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e",
+        "target_digest": "b4c5dbc2cb8d303ab447763ac6bf7a4aef4df78d688061300375ea77e7c1651e"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "dff4456c05a03af689c6c672d21b2642ef6d2173",
         "sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4c5dbc2cb8d303ab447763ac6bf7a4aef4df78d688061300375ea77e7c1651e"
     }
   }

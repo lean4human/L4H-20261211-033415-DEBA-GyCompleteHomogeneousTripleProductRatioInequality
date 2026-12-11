@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first term is required to be positive. The value at index zero can be chosen freely because all polynomial evaluations and all adjacent tests use positive indices.",
+      "clause": "positive-sequence",
+      "conclusion": "Strict positivity supplies positive summands in every nonempty prefix evaluation, including all denominator polynomials.",
+      "definitions": "The value of the Lean function at a positive natural index is the real term with the same index in Gy’s sequence.",
+      "dependencies": "This clause uses natural-number indexing and the usual strict order on the real numbers supplied by Mathlib.",
+      "hypotheses": "The strict inequality zero less than the term expresses positivity for each term in every prefix used by the inequality.",
+      "nonvacuity": "The sequence of ones satisfies positivity at every required index and also satisfies the adjacent log-concavity tests.",
+      "quantifiers": "The target quantifies over every real sequence and requires positivity at each natural index at least one, covering every positive integer in the source.",
+      "scope_and_credit": "The opening sentence of René Gy’s Conjecture 3.1 supplies the real domain and strict positivity for the entire sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested center is two and its predecessor is one. At every tested center, natural subtraction of one gives the intended predecessor.",
+      "clause": "adjacent-log-concavity",
+      "conclusion": "The adjacent inequalities are assumptions on the sequence in the quantified ratio claim, and the final ratio comparison remains a separate conclusion.",
+      "definitions": "The adjacent test compares the square of the center term with the product of its immediate predecessor and successor.",
+      "dependencies": "The statement uses ordinary real multiplication, squaring, and order, together with predecessor and successor of natural indices.",
+      "hypotheses": "The center square is at least the neighbor product. Lean places the neighbor product first and uses the equivalent weak less-than-or-equal comparison.",
+      "nonvacuity": "Adjacent log-concavity allows equality everywhere, as witnessed by the sequence of ones.",
+      "quantifiers": "Every natural index from two onward is tested, exactly the centers that have a predecessor in the positive-indexed sequence.",
+      "scope_and_credit": "Section 1 gives the adjacent convention. Conjecture 3.1 applies it to a sequence starting at one and separately asks for reverse inequalities in the log-convex setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset contributes the constant one in degree zero. Every positive degree on a nonempty prefix has a monomial using only its first term.",
+      "clause": "complete-homogeneous-prefix",
+      "conclusion": "Every occurrence of the source polynomial is realized by evaluating Mathlib’s complete homogeneous symmetric polynomial at the specified prefix.",
+      "definitions": "Weakly increasing index tuples encode multisets. Each gives one monomial of the complete homogeneous polynomial, and adding one to each finite index selects the matching one-based variable.",
+      "dependencies": "The target uses Mathlib’s MvPolynomial.hsymm and MvPolynomial.eval. Equation 3.3 identifies the original degree by coefficient extraction from the product of reciprocal linear factors.",
+      "hypotheses": "The evaluated variables are the strictly positive terms of the same input sequence. Repeated indices are permitted by the complete homogeneous definition.",
+      "nonvacuity": "The one-term prefix is allowed, and in degree one its polynomial value is the first term. The all-ones sequence supplies nonempty examples for every relevant degree.",
+      "quantifiers": "The local polynomial evaluation accepts any natural degree and prefix length. Every call in the ratio has positive prefix length, and the allowed degrees include zero.",
+      "scope_and_credit": "Gy recalls the polynomial definition on page five. Equation 3.3 and Section 4’s weak composition of the specified degree determine the intended number of factors in the printed definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities permit equal indices, including the triple of ones. Those boundary cases are handled by the degree-zero convention.",
+      "clause": "ordered-positive-triples",
+      "conclusion": "Every ordered triple in the source has a natural-number representative satisfying precisely the premises of the Lean inequality.",
+      "definitions": "The three degrees are the ordinary nonnegative differences n minus p, p minus j, and n minus j under the assumed order.",
+      "dependencies": "Natural-number order and subtraction from Mathlib express the index range and degrees without negative indices.",
+      "hypotheses": "The least index j is positive, and the two other indices are weakly ordered above it. This is the same range as the source’s integer quantifiers.",
+      "nonvacuity": "The triple with n equal to three, p equal to two, and j equal to one satisfies the strict interior version of the index conditions.",
+      "quantifiers": "For every admissible input sequence the target quantifies over all three indices, with the full chain from one through j, p, and n.",
+      "scope_and_credit": "The opening hypotheses of Conjecture 3.1 set this indexing before both displays. Theorem 3.1 later restricts the reindexed parameters to special cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n equals p, the degree n minus p vanishes. If p equals j, the degree p minus j vanishes. In each case the degree-zero factors equal one and the two sides coincide.",
+      "clause": "ratio-inequality",
+      "conclusion": "Lean places the product of the two extended-prefix values over the product of the two original-prefix values and compares it from below with the single right-hand ratio.",
+      "definitions": "The left ratios extend the prefixes of lengths p and j by one at the respective degrees n minus p and p minus j. The right ratio extends the prefix of length j by one at degree n minus j.",
+      "dependencies": "Real division and order act on the complete homogeneous values from Mathlib. Positivity permits multiplication by all denominators in the equivalent difference on page seven.",
+      "hypotheses": "The denominator prefixes all have positive length. A positive summand exists in each positive degree and the degree-zero value is one, so each denominator is strictly positive.",
+      "nonvacuity": "The all-ones sequence and any allowed triple give well-defined ratios. Strictly ordered indices are allowed as well as the equality cases.",
+      "quantifiers": "The comparison holds for every ordered triple under the positivity and adjacent log-concavity assumptions on the entire input sequence.",
+      "scope_and_credit": "This is Gy’s second displayed inequality on page six. Theorem 3.1 and the page twelve calculation give special cases, and the coefficient log-concavity question on page sixteen has a separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5dcb12715eb1bfcef8014cf62df94b2bf45635368d48983bd87bcca16dc5dd8",
+  "repository": "lean4human/L4H-20261211-033415-DEBA-GyCompleteHomogeneousTripleProductRatioInequality",
+  "reviewer_operation": "site-review-AgGeeVIGzZU4EVyzK1tgi7Qrt3YCV0y88sVl2vM2XBs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Gy gives the adjacent log-concavity convention in Section 1 and the complete homogeneous polynomial and degree-zero convention in Section 3. The opening of Conjecture 3.1 supplies positivity, log-concavity, and the full index range. Its second display supplies all six polynomial evaluations and the weak inequality. The frozen manuscript and Lean target carry each of these obligations, including equal indices. Equation 3.3 and the degree-based monomial description in Section 4 confirm that the product in the definition has as many factors as the degree.",
+  "source_digest": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e",
+  "target_id": "proposition"
+}
