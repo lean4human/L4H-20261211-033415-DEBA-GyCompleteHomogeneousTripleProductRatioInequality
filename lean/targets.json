@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033415-DEBA-GyCompleteHomogeneousTripleProductRatioInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(x_k)_{k\\ge 1}$ be a sequence of positive real numbers satisfying\n\n$$\nx_k^2\\ge x_{k-1}x_{k+1}\\qquad\\text{for every integer }k\\ge 2.\n$$\n\nFor integers $m,d\\ge 1$, write $X_m=(x_1,\\dots,x_m)$ and define the complete homogeneous symmetric polynomial of degree $d$ on this prefix by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n\nSet $h_0(X_m)=1$. Prove that for every triple of integers $1\\le j\\le p\\le n$,\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\le\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+          "title": "Gy’s complete homogeneous triple-product ratio conjecture",
+          "value": "This extends the second-kind Stirling-number inequality to complete homogeneous symmetric polynomials evaluated on prefixes of an arbitrary positive log-concave real sequence."
+        },
+        "zh": {
+          "statement": "设 $(x_k)_{k\\ge 1}$ 是正实数序列，并且对每个整数 $k\\ge 2$ 都有\n\n$$\nx_k^2\\ge x_{k-1}x_{k+1}.\n$$\n\n对整数 $m,d\\ge 1$，记 $X_m=(x_1,\\dots,x_m)$，并将这段前缀上的 $d$ 次完全齐次对称多项式定义为\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d}.\n$$\n\n约定 $h_0(X_m)=1$。证明对任意满足 $1\\le j\\le p\\le n$ 的整数三元组，都有\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\le\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+          "title": "Gy 的完全齐次对称多项式三重乘积比值猜想",
+          "value": "这一猜想把第二类斯特林数的不等式推广到在任意正实数对数凹序列的前缀上取值的完全齐次对称多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 3, page 6, the second displayed inequality of Conjecture 3.1, for positive log-concave real sequences.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the inequality in Conjecture 3.1 and proved special cases in Theorem 3.1 and the calculations on page 12.",
+        "revision": "dff4456c05a03af689c6c672d21b2642ef6d2173",
+        "sha256": "8d3dc5bc308443196d814e94b78d392932294c625bd40e802a9323de1a21678e"
+      },
+      "state": "preparing",
+      "target_digest": "b4c5dbc2cb8d303ab447763ac6bf7a4aef4df78d688061300375ea77e7c1651e"
+    }
+  }
 }
